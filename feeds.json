@@ -1,0 +1,13 @@
+{
+  "_note": "כתובות RSS של ערוצי החדשות. יש לבדוק שכל כתובת עובדת לפני ההפעלה (לפתוח אותה בדפדפן ולראות רשימת כתבות). כתובת שלא עובדת: להחליף או למחוק.",
+  "feeds": [
+    {"source": "ynet", "url": "https://www.ynet.co.il/Integration/StoryRss2.xml"},
+    {"source": "וואלה", "url": "https://rss.walla.co.il/feed/1"},
+    {"source": "מעריב", "url": "https://www.maariv.co.il/Rss/RssChadashot"},
+    {"source": "N12", "url": "https://www.mako.co.il/rss/31750a2610f26110VgnVCM1000005201000aRCRD.xml"},
+    {"source": "ישראל היום", "url": "https://www.israelhayom.co.il/rss.xml"},
+    {"source": "גלובס", "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2"},
+    {"source": "הארץ", "url": "https://www.haaretz.co.il/srv/htz---all-articles"},
+    {"source": "כאן חדשות", "url": "https://www.kan.org.il/rss/"}
+  ]
+}
