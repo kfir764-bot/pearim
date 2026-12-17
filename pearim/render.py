@@ -28,7 +28,7 @@ def page(title, body, rel=""):
 <header><div class="wrap"><a class="logo" href="{rel}index.html">פערים<span class="bars"><i></i><i></i></span></a>
 <span class="tag">מי אמר מה. ואיפה זה לא מסתדר.</span></div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap">פערים לא קובע מי צודק. אנחנו מראים מי דיווח מה ומתי, עם קישור לכל כתבה. מצאתם טעות? <a href="mailto:fix@pearim.co.il">דווחו לנו</a> והתא יוסר לבדיקה.</div></footer>
+<footer><div class="wrap">פערים לא קובע מי צודק. אנחנו מראים מי דיווח מה ומתי, עם קישור לכל כתבה. פערים אינו קשור לכלי התקשורת המוזכרים ואינו ממומן על ידם. מצאתם טעות? <a href="mailto:fix@pearim.co.il">דווחו לנו</a> והתא יוסר לבדיקה.</div></footer>
 </body></html>"""
 
 
