@@ -1,0 +1,50 @@
+name: עדכון האתר
+on:
+  schedule:
+    - cron: "0 4-21 * * *"   # פעם בשעה, 06:00 עד 23:00 שעון ישראל (בחורף). 18 ריצות ביום
+  workflow_dispatch: {}      # כפתור "הרץ עכשיו" ב-GitHub
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pearim
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: איסוף, השוואה ובניית האתר
+        env:
+          # סדר הספקים: אם המכסה של אחד נגמרת, עוברים לבא. ספק בלי מפתח מדולג.
+          PEARIM_PROVIDERS: gemini,groq,openrouter
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-flash-latest       # להעתיק שם מדויק מ-AI Studio
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ""                          # להעתיק שם מודל מהאתר של גרוק
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ""                    # להעתיק שם מודל חינמי מאופן-ראוטר
+          PEARIM_DOUBLE_CHECK: "0"                # 1 = בדיקה שנייה של מודל נפרד (יותר בקשות)
+          FETCH_FULL_TEXT: "0"                    # 1 רק אחרי תשובה משפטית
+        run: python main.py
+      - name: שמירת הנתונים (כדי לא לשלם שוב על אותם סיפורים)
+        run: |
+          git config user.name "pearim-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/
+          git commit -m "עדכון נתונים" || true
+          git push || true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
