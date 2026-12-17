@@ -1,9 +1,7 @@
 {
-  "_note": "כתובות RSS של ערוצי החדשות. וואלה, הארץ וכאן הוסרו בינתיים כי הכתובות שלהם לא עבדו בריצה הראשונה.",
+  "_note": "כתובות RSS של ערוצי החדשות. ynet ו-N12 הוסרו בגלל תנאי השימוש שלהם (לפי חוות הדעת המשפטית). וואלה, הארץ וכאן הוסרו כי הכתובות לא עבדו.",
   "feeds": [
-    {"source": "ynet", "url": "https://www.ynet.co.il/Integration/StoryRss2.xml"},
     {"source": "מעריב", "url": "https://www.maariv.co.il/Rss/RssChadashot"},
-    {"source": "N12", "url": "https://www.mako.co.il/rss/31750a2610f26110VgnVCM1000005201000aRCRD.xml"},
     {"source": "ישראל היום", "url": "https://www.israelhayom.co.il/rss.xml"},
     {"source": "גלובס", "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2"}
   ]
